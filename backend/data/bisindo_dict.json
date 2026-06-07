@@ -1,0 +1,463 @@
+[
+  {
+    "word": "ekosistem",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/ekosistem.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "belajar",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/belajar.svg",
+    "category": "umum"
+  },
+  {
+    "word": "hewan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/hewan.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "tumbuhan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/tumbuhan.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "air",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/air.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "udara",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/udara.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "tanah",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/tanah.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "makanan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/makanan.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "energi",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/energi.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "cahaya",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/cahaya.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "suhu",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/suhu.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "gerak",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/gerak.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "gaya",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/gaya.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "listrik",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/listrik.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "bilangan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/bilangan.svg",
+    "category": "matematika"
+  },
+  {
+    "word": "penjumlahan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/penjumlahan.svg",
+    "category": "matematika"
+  },
+  {
+    "word": "pengurangan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/pengurangan.svg",
+    "category": "matematika"
+  },
+  {
+    "word": "perkalian",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/perkalian.svg",
+    "category": "matematika"
+  },
+  {
+    "word": "pembagian",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/pembagian.svg",
+    "category": "matematika"
+  },
+  {
+    "word": "pecahan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/pecahan.svg",
+    "category": "matematika"
+  },
+  {
+    "word": "makhluk",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/makhluk.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "hidup",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/hidup.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "bumi",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/bumi.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "matahari",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/matahari.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "bulan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/bulan.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "bintang",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/bintang.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "planet",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/planet.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "laut",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/laut.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "sungai",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/sungai.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "gunung",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/gunung.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "hutan",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/hutan.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "angkasa",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/angkasa.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "ruang",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/ruang.svg",
+    "category": "umum"
+  },
+  {
+    "word": "waktu",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/waktu.svg",
+    "category": "umum"
+  },
+  {
+    "word": "panas",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/panas.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "dingin",
+    "display_mode": "bisindo",
+    "image_url": "/bisindo_images/dingin.svg",
+    "category": "biologi"
+  },
+  {
+    "word": "fotosintesis",
+    "display_mode": "sibi",
+    "letters": ["F", "O", "T", "O", "S", "I", "N", "T", "E", "S", "I", "S"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "gravitasi",
+    "display_mode": "sibi",
+    "letters": ["G", "R", "A", "V", "I", "T", "A", "S", "I"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "orbit",
+    "display_mode": "sibi",
+    "letters": ["O", "R", "B", "I", "T"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "atmosfer",
+    "display_mode": "sibi",
+    "letters": ["A", "T", "M", "O", "S", "F", "E", "R"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "iklim",
+    "display_mode": "sibi",
+    "letters": ["I", "K", "L", "I", "M"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "cuaca",
+    "display_mode": "sibi",
+    "letters": ["C", "U", "A", "C", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "musim",
+    "display_mode": "sibi",
+    "letters": ["M", "U", "S", "I", "M"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "hujan",
+    "display_mode": "sibi",
+    "letters": ["H", "U", "A", "N"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "angin",
+    "display_mode": "sibi",
+    "letters": ["A", "N", "G", "I", "N"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "gempa",
+    "display_mode": "sibi",
+    "letters": ["G", "E", "M", "P", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "gunung",
+    "display_mode": "sibi",
+    "letters": ["G", "U", "N", "U", "N", "G"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "lautan",
+    "display_mode": "sibi",
+    "letters": ["L", "A", "U", "T", "A", "N"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "samudra",
+    "display_mode": "sibi",
+    "letters": ["S", "A", "M", "U", "D", "R", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "pulau",
+    "display_mode": "sibi",
+    "letters": ["P", "U", "L", "A", "U"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "benua",
+    "display_mode": "sibi",
+    "letters": ["B", "E", "N", "U", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "daratan",
+    "display_mode": "sibi",
+    "letters": ["D", "A", "R", "A", "T", "A", "N"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "garis",
+    "display_mode": "sibi",
+    "letters": ["G", "A", "R", "I", "S"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "kurva",
+    "display_mode": "sibi",
+    "letters": ["K", "U", "R", "V", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "titik",
+    "display_mode": "sibi",
+    "letters": ["T", "I", "T", "I", "K"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "sudut",
+    "display_mode": "sibi",
+    "letters": ["S", "U", "D", "U", "T"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "lingkaran",
+    "display_mode": "sibi",
+    "letters": ["L", "I", "N", "G", "K", "A", "R", "A", "N"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "segitiga",
+    "display_mode": "sibi",
+    "letters": ["S", "E", "G", "I", "T", "I", "G", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "persegi",
+    "display_mode": "sibi",
+    "letters": ["P", "E", "R", "S", "E", "G", "I"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "tabung",
+    "display_mode": "sibi",
+    "letters": ["T", "A", "B", "U", "N", "G"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "bola",
+    "display_mode": "sibi",
+    "letters": ["B", "O", "L", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "kubus",
+    "display_mode": "sibi",
+    "letters": ["K", "U", "B", "U", "S"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "balok",
+    "display_mode": "sibi",
+    "letters": ["B", "A", "L", "O", "K"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "peta",
+    "display_mode": "sibi",
+    "letters": ["P", "E", "T", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "kompas",
+    "display_mode": "sibi",
+    "letters": ["K", "O", "M", "P", "A", "S"],
+    "image_prefix": "/sibi_letters/",
+    "category": "biologi"
+  },
+  {
+    "word": "skala",
+    "display_mode": "sibi",
+    "letters": ["S", "K", "A", "L", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "matematika"
+  },
+  {
+    "word": "arah",
+    "display_mode": "sibi",
+    "letters": ["A", "R", "A", "H"],
+    "image_prefix": "/sibi_letters/",
+    "category": "umum"
+  },
+  {
+    "word": "utara",
+    "display_mode": "sibi",
+    "letters": ["U", "T", "A", "R", "A"],
+    "image_prefix": "/sibi_letters/",
+    "category": "umum"
+  },
+  {
+    "word": "selatan",
+    "display_mode": "sibi",
+    "letters": ["S", "E", "L", "A", "T", "A", "N"],
+    "image_prefix": "/sibi_letters/",
+    "category": "umum"
+  },
+  {
+    "word": "timur",
+    "display_mode": "sibi",
+    "letters": ["T", "I", "M", "U", "R"],
+    "image_prefix": "/sibi_letters/",
+    "category": "umum"
+  },
+  {
+    "word": "barat",
+    "display_mode": "sibi",
+    "letters": ["B", "A", "R", "A", "T"],
+    "image_prefix": "/sibi_letters/",
+    "category": "umum"
+  }
+]

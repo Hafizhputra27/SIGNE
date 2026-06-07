@@ -1,0 +1,11 @@
+<!-- Icon for angkasa (biologi) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#E1F5EE" rx="16"/>
+  <circle cx="100" cy="70" r="45" fill="none" stroke="#0F6E56" stroke-width="2" stroke-dasharray="6 4" opacity="0.35"/>
+  <g stroke="#0F6E56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M70 55 Q85 45 100 55 Q115 45 130 55 Q140 70 130 90 Q120 105 100 110 Q80 105 70 90 Q60 70 70 55Z" opacity="0.9"/>
+    <path d="M85 110 L115 110 M90 120 L110 120" opacity="0.55"/>
+  </g>
+  <text x="100" y="165" text-anchor="middle" fill="#0F6E56" font-size="16" font-weight="700" font-family="IBM Plex Sans, sans-serif">ANGKASA</text>
+  <text x="100" y="182" text-anchor="middle" fill="#0F6E56" font-size="9" font-family="IBM Plex Mono, monospace" letter-spacing="1">BISINDO · BIOLOGI</text>
+</svg>

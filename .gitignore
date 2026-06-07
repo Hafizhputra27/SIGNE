@@ -1,0 +1,23 @@
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# Node.js
+frontend/node_modules/
+frontend/dist/
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+
+# Optional: data sesi demo
+backend/data/transcript_sess_*.txt

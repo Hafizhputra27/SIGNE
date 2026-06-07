@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD — SIGNE</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1A73E8;
+  --blue-dark: #0C47A1;
+  --blue-light: #E8F4FD;
+  --teal: #0F6E56;
+  --teal-light: #E1F5EE;
+  --amber: #854F0B;
+  --amber-light: #FAEEDA;
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --gray: #5F5E5A;
+  --gray-light: #F5F5F3;
+  --text: #1A1A1A;
+  --text-muted: #5F5E5A;
+  --border: #E0E0DC;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.7; }
+
+/* LAYOUT */
+.container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+/* COVER */
+.cover { border-bottom: 1px solid var(--border); padding-bottom: 2.5rem; margin-bottom: 2.5rem; }
+.cover-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+.tag { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 3px; border: 1px solid; }
+.tag.blue { color: var(--blue-dark); border-color: #85B7EB; background: var(--blue-light); }
+.tag.teal { color: var(--teal); border-color: #5DCAA5; background: var(--teal-light); }
+.tag.amber { color: var(--amber); border-color: #EF9F27; background: var(--amber-light); }
+.tag.gray { color: var(--gray); border-color: #B4B2A9; background: var(--gray-light); }
+.cover-title { font-size: 32px; font-weight: 500; line-height: 1.2; color: var(--text); margin-bottom: 8px; }
+.cover-title span { color: var(--blue); }
+.cover-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 1.5rem; }
+.cover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.cover-item { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; }
+.cover-item-label { font-family: var(--mono); font-size: 10px; color: var(--text-muted); margin-bottom: 3px; }
+.cover-item-val { font-size: 13px; font-weight: 500; color: var(--text); }
+
+/* SECTION */
+.section { margin-bottom: 3rem; }
+.section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 1.25rem; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.section-num { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+.section-title { font-size: 18px; font-weight: 500; color: var(--text); }
+
+/* PROSE */
+p { margin-bottom: 1rem; color: var(--text-muted); }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--text); font-weight: 500; }
+
+/* BLOCKS */
+.block { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+.block-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.block-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-blue { background: var(--blue); }
+.dot-teal { background: var(--teal); }
+.dot-purple { background: var(--purple); }
+.dot-amber { background: var(--amber); }
+.dot-red { background: var(--red); }
+.block-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+/* GRID BLOCKS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media(max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 1rem; }
+thead th { background: var(--gray-light); font-weight: 500; color: var(--text); padding: 8px 12px; text-align: left; font-size: 12px; border-bottom: 1px solid var(--border); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: top; }
+td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+/* CODE */
+code { font-family: var(--mono); font-size: 12px; background: var(--gray-light); padding: 1px 5px; border-radius: 3px; color: var(--blue-dark); }
+.code-block { font-family: var(--mono); font-size: 12px; background: #1A1A1A; color: #E0E0DC; padding: 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.6; margin-bottom: 1rem; white-space: pre; }
+.code-block .c { color: #888; }
+.code-block .k { color: #79B8FF; }
+.code-block .s { color: #85E89D; }
+.code-block .f { color: #FFD700; }
+
+/* PILL STATUS */
+.pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 99px; }
+.pill.must { background: var(--red-light); color: var(--red); }
+.pill.should { background: var(--amber-light); color: var(--amber); }
+.pill.nice { background: var(--teal-light); color: var(--teal); }
+.pill.v1 { background: var(--blue-light); color: var(--blue-dark); }
+.pill.v2 { background: var(--purple-light); color: var(--purple); }
+
+/* FLOW */
+.flow { display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 1rem 0; }
+.flow-node { flex-shrink: 0; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; text-align: center; min-width: 100px; }
+.flow-node-num { font-family: var(--mono); font-size: 10px; color: var(--text-muted); }
+.flow-node-title { font-size: 12px; font-weight: 500; color: var(--text); margin: 2px 0; }
+.flow-node-sub { font-size: 11px; color: var(--text-muted); }
+.flow-arrow { flex-shrink: 0; color: var(--text-muted); padding: 0 8px; font-size: 16px; }
+.flow-node.highlight { border-color: var(--blue); background: var(--blue-light); }
+.flow-node.highlight .flow-node-title { color: var(--blue-dark); }
+
+/* DATASET CARD */
+.ds-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; }
+.ds-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.ds-source { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+.ds-body { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.ds-tag { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 1px 6px; border-radius: 3px; margin-top: 6px; margin-right: 3px; }
+.ds-tag.free { background: var(--teal-light); color: var(--teal); }
+.ds-tag.paid { background: var(--amber-light); color: var(--amber); }
+.ds-tag.build { background: var(--blue-light); color: var(--blue-dark); }
+
+/* RISK */
+.risk-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.risk-row:last-child { border-bottom: none; }
+.risk-level { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 3px; flex-shrink: 0; min-width: 60px; text-align: center; }
+.risk-level.high { background: var(--red-light); color: var(--red); }
+.risk-level.mid { background: var(--amber-light); color: var(--amber); }
+.risk-level.low { background: var(--teal-light); color: var(--teal); }
+.risk-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.risk-mit { font-size: 12px; color: var(--text-muted); }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 1.25rem; }
+.tl-dot { position: absolute; left: -24px; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); background: var(--white); }
+.tl-dot.active { border-color: var(--blue); background: var(--blue); }
+.tl-phase { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.tl-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.tl-items { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
+
+/* DIVIDER */
+hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+/* PRINT */
+@media print {
+  body { background: white; }
+  .container { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-meta">
+    <span class="tag blue">PRD v1.0</span>
+    <span class="tag teal">Samsung SFT 2026</span>
+    <span class="tag amber">Education</span>
+    <span class="tag gray">Tim: Enjoy Tomorrow — Universitas Widyatama</span>
+  </div>
+  <div class="cover-title"><span>SIGNE</span> — Product Requirements Document</div>
+  <div class="cover-sub">Smart Inclusive Guide for New Educators · Sistem Penerjemah Suara ke BISINDO Real-Time</div>
+  <div class="cover-grid">
+    <div class="cover-item">
+      <div class="cover-item-label">Versi Dokumen</div>
+      <div class="cover-item-val">1.0 — Initial</div>
+    </div>
+    <div class="cover-item">
+      <div class="cover-item-label">Target Build</div>
+      <div class="cover-item-val">Prototype v1.0</div>
+    </div>
+    <div class="cover-item">
+      <div class="cover-item-label">Platform</div>
+      <div class="cover-item-val">Desktop Web App</div>
+    </div>
+    <div class="cover-item">
+      <div class="cover-item-label">Stack Utama</div>
+      <div class="cover-item-val">Python · React.js</div>
+    </div>
+    <div class="cover-item">
+      <div class="cover-item-label">AI Model</div>
+      <div class="cover-item-val">Whisper (on-device)</div>
+    </div>
+    <div class="cover-item">
+      <div class="cover-item-label">Hardware</div>
+      <div class="cover-item-val">USB Microphone</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. OVERVIEW -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Product Overview</span>
+  </div>
+  <p>SIGNE adalah aplikasi desktop berbasis web yang menangkap suara guru melalui mikrofon USB, memproses audio secara real-time menggunakan AI Speech-to-Text (Whisper), mengekstrak kata kunci pelajaran, lalu menampilkan dua output simultan di layar yang diproyeksikan ke siswa: <strong>teks subtitle transkripsi</strong> dan <strong>ilustrasi isyarat BISINDO per kata kunci</strong>.</p>
+  <p>Seluruh pemrosesan AI berjalan on-device (lokal) — tidak ada data suara yang dikirim ke server eksternal. Guru hanya perlu mencolok mikrofon USB, membuka browser, dan klik "Mulai Sesi".</p>
+
+  <div class="grid-2">
+    <div class="block">
+      <div class="block-title"><span class="dot dot-blue"></span>Problem Statement</div>
+      <div class="block-body">80% guru di sekolah inklusi tidak menguasai BISINDO. Siswa Tuli hadir di kelas reguler tetapi tidak dapat mengikuti materi secara real-time — bukan karena kekurangan intelektual, melainkan karena tidak ada jembatan komunikasi antara guru dan mereka.</div>
+    </div>
+    <div class="block">
+      <div class="block-title"><span class="dot dot-teal"></span>Solution Summary</div>
+      <div class="block-body">Pipeline hardware-software plug-and-play: USB MIC → Whisper STT → TF-IDF keyword extraction → BISINDO mapping → React display. Latensi target &lt;150ms. Berjalan lokal, tanpa internet, tanpa instalasi driver.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. USER -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Pengguna & Use Case</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="block">
+      <div class="block-title"><span class="dot dot-blue"></span>Pengguna Langsung — Guru</div>
+      <div class="block-body">Guru mata pelajaran reguler di sekolah inklusi. Tidak punya background PLB atau BISINDO. Beban kerja tinggi, tidak punya waktu untuk setup teknis. Sudah punya laptop dan kadang infocus di kelas.</div>
+    </div>
+    <div class="block">
+      <div class="block-title"><span class="dot dot-teal"></span>Penerima Manfaat — Siswa Tuli</div>
+      <div class="block-body">Siswa Tuli usia sekolah di kelas inklusi reguler. Bergantung pada gerak bibir dan ekspresi wajah. Kehilangan konteks setiap kali guru berbalik ke papan tulis atau bergerak di kelas.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-amber"></span>Primary Use Case — Sesi Pembelajaran Aktif</div>
+    <div class="block-body">
+      <strong>Aktor:</strong> Guru kelas, Siswa Tuli<br>
+      <strong>Trigger:</strong> Guru memulai sesi mengajar<br>
+      <strong>Flow normal:</strong> Guru colok MIC → buka SIGNE di browser → klik "Mulai Sesi" → mengajar seperti biasa → subtitle + BISINDO tampil di infocus → siswa Tuli mengikuti pelajaran secara real-time<br>
+      <strong>Flow alternatif:</strong> Jika MIC tidak terdeteksi → aplikasi tampilkan panduan troubleshooting satu halaman<br>
+      <strong>Post-condition:</strong> Sesi tersimpan sebagai riwayat transkripsi yang bisa diakses guru
+    </div>
+  </div>
+</div>
+
+<!-- 3. FUNCTIONAL REQ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Functional Requirements</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Fitur</th>
+        <th>Deskripsi</th>
+        <th>Prioritas</th>
+        <th>Versi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>FR-01</td>
+        <td>Audio Capture</td>
+        <td>Deteksi dan capture audio dari USB microphone via Web Audio API / PyAudio</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-02</td>
+        <td>Speech-to-Text</td>
+        <td>Transkripsi audio Bahasa Indonesia real-time menggunakan Whisper on-device</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-03</td>
+        <td>Keyword Extraction</td>
+        <td>Ekstraksi kata kunci bermakna dari teks transkripsi via TF-IDF + stopword filter</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-04</td>
+        <td>BISINDO Mapping</td>
+        <td>Cocokkan kata kunci ke database ilustrasi BISINDO dan tampilkan gambar isyarat</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-05</td>
+        <td>Layar Siswa</td>
+        <td>Display fullscreen: subtitle teks besar + grid kartu BISINDO dengan kata kunci aktif</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-06</td>
+        <td>Layar Guru</td>
+        <td>Panel kontrol: preview transkripsi, indikator mic aktif, stat akurasi & latensi</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-07</td>
+        <td>Onboarding Setup</td>
+        <td>Halaman setup 3-langkah: deteksi MIC → cek koneksi infocus → mulai sesi</td>
+        <td><span class="pill must">MUST</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-08</td>
+        <td>Riwayat Sesi</td>
+        <td>Simpan transkripsi tiap sesi sebagai file teks yang bisa diunduh guru</td>
+        <td><span class="pill should">SHOULD</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-09</td>
+        <td>Mode Mata Pelajaran</td>
+        <td>Pilihan mapel (Biologi, Matematika, IPAS, dll.) untuk optimize keyword corpus</td>
+        <td><span class="pill should">SHOULD</span></td>
+        <td><span class="pill v1">v1.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-10</td>
+        <td>Koreksi Manual</td>
+        <td>Guru bisa edit kata yang salah transkripsi secara inline di preview panel</td>
+        <td><span class="pill nice">NICE</span></td>
+        <td><span class="pill v2">v2.0</span></td>
+      </tr>
+      <tr>
+        <td>FR-11</td>
+        <td>Ekspansi Dialek</td>
+        <td>Support isyarat regional (variasi daerah) via kontribusi komunitas</td>
+        <td><span class="pill nice">NICE</span></td>
+        <td><span class="pill v2">v2.0</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. NON-FUNCTIONAL -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Non-Functional Requirements</span>
+  </div>
+  <div class="grid-2">
+    <div class="block">
+      <div class="block-title"><span class="dot dot-blue"></span>Performance</div>
+      <div class="block-body">
+        <strong>Latensi end-to-end:</strong> &lt;150ms dari ucapan ke tampilan layar<br>
+        <strong>Akurasi STT Bahasa Indonesia:</strong> ≥90% pada kondisi kelas normal<br>
+        <strong>Frame rate display:</strong> ≥24fps untuk animasi subtitle<br>
+        <strong>Memory footprint:</strong> &lt;2GB RAM total (Whisper small model ~500MB)
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-title"><span class="dot dot-teal"></span>Availability & Offline</div>
+      <div class="block-body">
+        <strong>100% offline capable</strong> — tidak ada dependency ke internet<br>
+        <strong>Cold start:</strong> &lt;5 detik dari buka browser ke siap mendengarkan<br>
+        <strong>Recovery:</strong> auto-reconnect jika MIC terputus dalam 3 detik<br>
+        <strong>OS support:</strong> Windows 10+, macOS 11+, Ubuntu 20.04+
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-title"><span class="dot dot-purple"></span>Usability</div>
+      <div class="block-body">
+        <strong>Zero configuration:</strong> tidak ada driver tambahan, tidak ada akun<br>
+        <strong>Font size layar siswa:</strong> minimum 28px untuk keterbacaan dari 5 meter<br>
+        <strong>Kontras:</strong> WCAG AA minimum (4.5:1 untuk teks normal)<br>
+        <strong>Onboarding:</strong> guru baru bisa mulai sesi dalam &lt;2 menit pertama kali
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-title"><span class="dot dot-amber"></span>Privacy & Security</div>
+      <div class="block-body">
+        <strong>No data transmission:</strong> audio tidak pernah meninggalkan perangkat<br>
+        <strong>No account required:</strong> tidak ada login, tidak ada cloud storage<br>
+        <strong>Session data:</strong> transkripsi tersimpan lokal, bisa dihapus sewaktu-waktu<br>
+        <strong>No telemetry:</strong> tidak ada analytics yang dikirim keluar
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SISTEM ARSITEKTUR -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Arsitektur Sistem</span>
+  </div>
+
+  <div class="flow">
+    <div class="flow-node">
+      <div class="flow-node-num">HARDWARE</div>
+      <div class="flow-node-title">USB Microphone</div>
+      <div class="flow-node-sub">Audio input guru</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node highlight">
+      <div class="flow-node-num">AI LAYER 1</div>
+      <div class="flow-node-title">Whisper STT</div>
+      <div class="flow-node-sub">Audio → Teks ID</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node highlight">
+      <div class="flow-node-num">AI LAYER 2</div>
+      <div class="flow-node-title">TF-IDF Engine</div>
+      <div class="flow-node-sub">Kata kunci extract</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-node-num">DATABASE</div>
+      <div class="flow-node-title">BISINDO Map</div>
+      <div class="flow-node-sub">Kata → Gambar</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-node-num">BACKEND</div>
+      <div class="flow-node-title">FastAPI</div>
+      <div class="flow-node-sub">WebSocket server</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-node-num">FRONTEND</div>
+      <div class="flow-node-title">React.js</div>
+      <div class="flow-node-sub">2 layar display</div>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:1rem">
+    <div class="block-title"><span class="dot dot-blue"></span>Stack Teknologi Detail</div>
+    <table style="margin-bottom:0">
+      <thead><tr><th>Layer</th><th>Teknologi</th><th>Justifikasi</th></tr></thead>
+      <tbody>
+        <tr><td>Audio Capture</td><td><code>PyAudio</code> / <code>sounddevice</code></td><td>Low-latency USB mic input di Python, cross-platform</td></tr>
+        <tr><td>Speech-to-Text</td><td><code>openai-whisper</code> (model: small)</td><td>Open-source, akurasi tinggi Bahasa Indonesia, bisa run lokal tanpa GPU</td></tr>
+        <tr><td>Keyword Extraction</td><td><code>scikit-learn TfidfVectorizer</code> + <code>NLTK</code></td><td>Ringan, deterministik, bisa dikustomisasi per mata pelajaran</td></tr>
+        <tr><td>BISINDO Mapping</td><td>JSON dictionary + static image assets</td><td>Sederhana, fast lookup O(1), mudah di-expand komunitas</td></tr>
+        <tr><td>Backend/API</td><td><code>FastAPI</code> + <code>WebSocket</code></td><td>Async, low-latency, ideal untuk streaming teks real-time</td></tr>
+        <tr><td>Frontend</td><td><code>React.js</code> + <code>Tailwind CSS</code></td><td>Component-based untuk dual-screen layout, hot reload untuk development</td></tr>
+        <tr><td>State Management</td><td><code>Zustand</code></td><td>Minimal, cukup untuk shared state antara layar guru dan siswa</td></tr>
+        <tr><td>Display Protocol</td><td>Browser dual-tab / window.open()</td><td>Layar siswa dibuka sebagai tab kedua → dilempar ke infocus via extend display</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 6. AI DETAIL -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <span class="section-title">AI Models — Detail Integrasi</span>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-blue"></span>Model 1 — Whisper (OpenAI, open-source)</div>
+    <div class="block-body">
+      <strong>Fungsi:</strong> Automatic Speech Recognition (ASR) — konversi audio guru ke teks Bahasa Indonesia<br>
+      <strong>Varian yang digunakan:</strong> <code>whisper-small</code> (244M parameter) — balance antara akurasi dan kecepatan. Hindari <code>large</code> untuk prototype karena butuh GPU.<br>
+      <strong>Bahasa:</strong> Set ke <code>language="id"</code> untuk force Bahasa Indonesia, hindari language detection latency<br>
+      <strong>Mode:</strong> Streaming via <code>faster-whisper</code> (CTranslate2 backend) — 4-5x lebih cepat dari implementasi original<br>
+      <strong>Hardware requirement:</strong> CPU-only sudah cukup untuk <code>small</code> model. Latensi ~100-200ms per chunk 1 detik<br>
+      <strong>Fine-tuning:</strong> Untuk v2.0, fine-tune dengan dataset audio guru Bahasa Indonesia (lihat dataset section)
+    </div>
+    <div class="code-block"><span class="c"># Install</span>
+pip install faster-whisper
+
+<span class="k">from</span> faster_whisper <span class="k">import</span> WhisperModel
+
+model = WhisperModel(<span class="s">"small"</span>, device=<span class="s">"cpu"</span>, compute_type=<span class="s">"int8"</span>)
+segments, info = model.transcribe(audio_chunk, language=<span class="s">"id"</span>)
+
+<span class="k">for</span> segment <span class="k">in</span> segments:
+    <span class="f">print</span>(segment.text)  <span class="c"># → kirim ke WebSocket</span></div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-teal"></span>Model 2 — TF-IDF Keyword Extractor (scikit-learn)</div>
+    <div class="block-body">
+      <strong>Fungsi:</strong> Identifikasi kata kunci bermakna dari teks transkripsi untuk ditampilkan ilustrasi BISINDO-nya<br>
+      <strong>Pendekatan:</strong> TF-IDF dengan corpus per mata pelajaran sebagai referensi. Kata dengan skor TF-IDF tertinggi = kata kunci<br>
+      <strong>Stopword list:</strong> Stopword Bahasa Indonesia kustom (hapus kata tugas: "dan", "yang", "di", "ke", "dari", dll.)<br>
+      <strong>Output:</strong> List 3-6 kata kunci per kalimat, sorted by relevance score<br>
+      <strong>Fallback:</strong> Jika kata kunci tidak ada di BISINDO database → skip (tidak tampilkan kartu kosong)
+    </div>
+    <div class="code-block"><span class="c"># Contoh implementasi sederhana</span>
+<span class="k">from</span> sklearn.feature_extraction.text <span class="k">import</span> TfidfVectorizer
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">def</span> <span class="f">extract_keywords</span>(text, corpus, top_n=<span class="s">5</span>):
+    vectorizer = TfidfVectorizer(
+        stop_words=indonesian_stopwords,
+        max_features=<span class="s">1000</span>
+    )
+    tfidf_matrix = vectorizer.fit_transform(corpus + [text])
+    scores = tfidf_matrix[-<span class="s">1</span>].toarray()[<span class="s">0</span>]
+    top_indices = np.argsort(scores)[-top_n:]
+    features = vectorizer.get_feature_names_out()
+    <span class="k">return</span> [features[i] <span class="k">for</span> i <span class="k">in</span> top_indices <span class="k">if</span> scores[i] > <span class="s">0</span>]</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-purple"></span>Model 3 — Fuzzy Matching (untuk BISINDO lookup)</div>
+    <div class="block-body">
+      <strong>Fungsi:</strong> Mencocokkan kata kunci hasil ekstraksi ke entry di BISINDO database, meski ada perbedaan bentuk kata (mis: "belajar" → "pelajaran", "ekosistem" → "ekosistem")<br>
+      <strong>Library:</strong> <code>rapidfuzz</code> — fast string matching dengan threshold 85%<br>
+      <strong>Tujuan:</strong> Meningkatkan coverage database tanpa harus mendaftarkan semua bentuk kata secara manual
+    </div>
+  </div>
+</div>
+
+<!-- 7. DATASET -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <span class="section-title">Dataset yang Dibutuhkan</span>
+  </div>
+
+  <p>Ada tiga kategori dataset yang dibutuhkan SIGNE: dataset untuk AI STT, dataset untuk keyword corpus, dan dataset untuk BISINDO database.</p>
+
+  <div class="grid-2">
+    <div class="ds-card">
+      <div class="ds-name">BISINDO Visual Dictionary</div>
+      <div class="ds-source">Sumber: GERKATIN + build sendiri</div>
+      <div class="ds-body">Kamus visual utama SIGNE. Berisi pasangan kata (string) → gambar ilustrasi isyarat tangan BISINDO (PNG/SVG). Target minimum 1.000 kata untuk v1.0, fokus pada kosakata akademik SD-SMP. Format: JSON mapping + folder gambar.</div>
+      <div><span class="ds-tag build">HARUS DIBANGUN</span><span class="ds-tag free">Kolaborasi GERKATIN</span></div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">Indonesian Stopwords List</div>
+      <div class="ds-source">Sumber: github.com/stopwords-iso/stopwords-id</div>
+      <div class="ds-body">Daftar kata tugas Bahasa Indonesia yang harus difilter sebelum keyword extraction. Tersedia open-source. Perlu dikustomisasi dengan tambahan kata transisi kalimat guru ("jadi", "nah", "oke", "ya") yang tidak mengandung makna substantif.</div>
+      <div><span class="ds-tag free">OPEN SOURCE</span></div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">Academic Corpus per Mata Pelajaran</div>
+      <div class="ds-source">Sumber: Buku teks Kemendikbud (terbuka)</div>
+      <div class="ds-body">Corpus teks dari buku pelajaran resmi Kemendikbud untuk melatih TF-IDF recognizer. Target: Matematika, IPAS, Biologi, IPS untuk jenjang SD kelas 4-6 dan SMP kelas 7-9. Semua buku teks Kemendikbud tersedia di buku.kemdikbud.go.id secara gratis.</div>
+      <div><span class="ds-tag free">GRATIS — KEMENDIKBUD</span></div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">Common Voice Indonesian (Mozilla)</div>
+      <div class="ds-source">Sumber: commonvoice.mozilla.org</div>
+      <div class="ds-body">Dataset audio Bahasa Indonesia open-source untuk evaluasi dan fine-tuning Whisper. Berisi ribuan jam audio narasi. Digunakan untuk mengukur baseline akurasi Whisper-small pada aksen dan dialek Bahasa Indonesia, sebelum fine-tuning dengan audio guru.</div>
+      <div><span class="ds-tag free">OPEN SOURCE</span></div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">Indonesian Teacher Speech (custom)</div>
+      <div class="ds-source">Sumber: Rekam sendiri — sekolah mitra</div>
+      <div class="ds-body">Dataset audio guru mengajar di kelas (dengan consent). Digunakan untuk fine-tuning Whisper agar akurat pada kondisi akustik kelas: gema, noise kipas angin, suara siswa, intonasi guru. Target v1.0: minimal 5 jam audio dari 3-5 guru berbeda.</div>
+      <div><span class="ds-tag build">REKAM SENDIRI</span></div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-name">SIBI / BISINDO Reference Images</div>
+      <div class="ds-source">Sumber: Kemendiknas + GERKATIN digital archive</div>
+      <div class="ds-body">Referensi gambar isyarat resmi sebagai dasar pembuatan ilustrasi database BISINDO. Kemendiknas memiliki Kamus SIBI (Sistem Isyarat Bahasa Indonesia) yang bisa menjadi referensi awal, meski BISINDO memiliki variasi yang lebih natural.</div>
+      <div><span class="ds-tag free">TERSEDIA PUBLIK</span><span class="ds-tag build">PERLU VALIDASI GERKATIN</span></div>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:1rem">
+    <div class="block-title"><span class="dot dot-amber"></span>Strategi Build BISINDO Database (Paling Kritis)</div>
+    <div class="block-body">
+      Database BISINDO adalah komponen yang paling memerlukan effort manual. Strategi yang direkomendasikan untuk prototype:<br><br>
+      <strong>Fase 1 (Sprint 1-2):</strong> Bangun 200 kata kosakata akademik paling sering — ambil dari frekuensi kata tertinggi di corpus buku pelajaran yang sudah dikumpulkan. Fokus dulu pada Biologi dan IPAS karena paling visual.<br><br>
+      <strong>Fase 2 (Sprint 3-4):</strong> Validasi setiap ilustrasi bersama 1-2 anggota komunitas Tuli (via GERKATIN) untuk memastikan isyarat natural dan tidak sekadar transliterasi literal.<br><br>
+      <strong>Format file:</strong> <code>bisindo_dict.json</code> berisi array of objects: <code>{{"word": "ekosistem", "image": "ekosistem.png", "category": "biologi", "validated": true}}</code>
+    </div>
+  </div>
+</div>
+
+<!-- 8. SCREEN SPEC -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <span class="section-title">Screen Specification</span>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-blue"></span>Screen 1 — Onboarding / Setup (Route: /)</div>
+    <div class="block-body">
+      <strong>Purpose:</strong> Panduan 3-langkah untuk setup pertama kali<br>
+      <strong>Components:</strong> Logo SIGNE · Tagline · Step list (MIC detect → infocus check → start) · CTA Button "Mulai Sesi"<br>
+      <strong>Logic:</strong> Tombol "Mulai Sesi" hanya aktif jika MIC terdeteksi (via <code>navigator.mediaDevices.enumerateDevices()</code>)<br>
+      <strong>State:</strong> step1_done (bool), step2_done (bool), mic_detected (bool)<br>
+      <strong>Transition:</strong> → Route /teacher setelah klik "Mulai Sesi"
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-teal"></span>Screen 2 — Layar Guru / Teacher Panel (Route: /teacher)</div>
+    <div class="block-body">
+      <strong>Purpose:</strong> Panel kontrol guru selama sesi aktif<br>
+      <strong>Layout:</strong> Sidebar kiri (info sesi: mapel, timer, jumlah siswa) + Main area (preview transkripsi, 3 stat cards, mic waveform)<br>
+      <strong>Components:</strong><br>
+      — Topbar: Logo · Session label · Live indicator · Tombol "Akhiri Sesi"<br>
+      — Preview box: teks transkripsi live dengan blinking cursor, auto-scroll<br>
+      — Stat cards: Akurasi AI (%) · Latensi (ms) · Jumlah kata isyarat ditampilkan<br>
+      — Mic bar: visualisasi audio level real-time via Web Audio API<br>
+      — Tombol "Buka Layar Siswa": <code>window.open('/student', '_blank')</code><br>
+      <strong>WebSocket:</strong> Terima stream teks dari backend, update state setiap segment baru
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-purple"></span>Screen 3 — Layar Siswa / Student Display (Route: /student)</div>
+    <div class="block-body">
+      <strong>Purpose:</strong> Display fullscreen yang diproyeksikan ke infocus untuk siswa Tuli<br>
+      <strong>Layout:</strong> Fullscreen dark background · Area subtitle atas (60% height) · Grid BISINDO bawah (40% height)<br>
+      <strong>Components:</strong><br>
+      — Topbar minimal: Logo kecil · Live badge hijau<br>
+      — Subtitle area: teks transkripsi font size 28-36px bold, kata kunci terakhir di-highlight dengan pill hijau<br>
+      — BISINDO grid: 3 kolom × 2 baris, kartu putih dengan border, gambar isyarat + label kata, kartu aktif (kata terbaru) dengan border hijau<br>
+      <strong>Animasi:</strong> Kartu BISINDO baru masuk dengan fade-in 200ms · Teks subtitle append dengan smooth scroll<br>
+      <strong>Aksesibilitas:</strong> Font minimum 28px · Kontras WCAG AA · Tidak ada animasi berkedip (tidak memicu epilepsi)
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-amber"></span>Screen 4 — Riwayat Sesi (Route: /history)</div>
+    <div class="block-body">
+      <strong>Purpose:</strong> Daftar sesi yang sudah selesai, guru bisa review dan unduh transkripsi<br>
+      <strong>Components:</strong> List card sesi (tanggal, mapel, durasi, jumlah kata) · Tombol download .txt · Tombol hapus<br>
+      <strong>Storage:</strong> <code>localStorage</code> untuk prototype, bisa migrasi ke SQLite di v2.0
+    </div>
+  </div>
+</div>
+
+<!-- 9. API SPEC -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <span class="section-title">API & Backend Specification</span>
+  </div>
+
+  <table>
+    <thead><tr><th>Endpoint</th><th>Method</th><th>Fungsi</th><th>Request</th><th>Response</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>ws://localhost:8000/ws/stream</code></td>
+        <td>WebSocket</td>
+        <td>Main streaming channel — kirim audio chunk, terima teks + keywords</td>
+        <td>Audio bytes (PCM 16kHz)</td>
+        <td><code>{text, keywords, latency_ms}</code></td>
+      </tr>
+      <tr>
+        <td><code>/api/session/start</code></td>
+        <td>POST</td>
+        <td>Mulai sesi baru, inisialisasi model dan corpus mapel</td>
+        <td><code>{subject, teacher_id}</code></td>
+        <td><code>{session_id, status}</code></td>
+      </tr>
+      <tr>
+        <td><code>/api/session/end</code></td>
+        <td>POST</td>
+        <td>Akhiri sesi, simpan transkripsi ke file</td>
+        <td><code>{session_id}</code></td>
+        <td><code>{transcript_path, word_count}</code></td>
+      </tr>
+      <tr>
+        <td><code>/api/bisindo/:word</code></td>
+        <td>GET</td>
+        <td>Ambil URL gambar isyarat untuk satu kata</td>
+        <td>Path param: <code>word</code></td>
+        <td><code>{word, image_url, found}</code></td>
+      </tr>
+      <tr>
+        <td><code>/api/mic/status</code></td>
+        <td>GET</td>
+        <td>Cek status koneksi mikrofon USB</td>
+        <td>—</td>
+        <td><code>{connected, device_name}</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-block"><span class="c"># WebSocket response schema</span>
+{
+  <span class="s">"text"</span>: <span class="s">"Hari ini kita belajar tentang ekosistem"</span>,
+  <span class="s">"keywords"</span>: [
+    { <span class="s">"word"</span>: <span class="s">"ekosistem"</span>, <span class="s">"score"</span>: <span class="s">0.92</span>, <span class="s">"image_url"</span>: <span class="s">"/bisindo/ekosistem.png"</span> },
+    { <span class="s">"word"</span>: <span class="s">"belajar"</span>, <span class="s">"score"</span>: <span class="s">0.71</span>, <span class="s">"image_url"</span>: <span class="s">"/bisindo/belajar.png"</span> }
+  ],
+  <span class="s">"latency_ms"</span>: <span class="s">142</span>,
+  <span class="s">"accuracy_pct"</span>: <span class="s">98</span>
+}</div>
+</div>
+
+<!-- 10. RISIKO -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <span class="section-title">Risk Register</span>
+  </div>
+  <div class="block">
+    <div class="risk-row">
+      <span class="risk-level high">TINGGI</span>
+      <div>
+        <div class="risk-title">Database BISINDO tidak cukup coverage</div>
+        <div class="risk-mit"><strong>Mitigasi:</strong> Mulai dari 200 kata akademik paling frekuent, bukan semua kata. Tampilkan teks saja jika kata tidak ada di database (jangan tampilkan kartu kosong). Build secara iteratif per sprint.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-level high">TINGGI</span>
+      <div>
+        <div class="risk-title">Latensi Whisper melebihi 150ms di laptop sekolah yang spesifikasinya rendah</div>
+        <div class="risk-mit"><strong>Mitigasi:</strong> Gunakan <code>faster-whisper</code> dengan INT8 quantization. Test di laptop Core i3 / 4GB RAM sebagai minimum spec. Jika latensi masih tinggi, turunkan ke model <code>tiny</code> dan dokumentasikan trade-off akurasi.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-level mid">SEDANG</span>
+      <div>
+        <div class="risk-title">Akurasi STT rendah karena noise kelas atau aksen guru</div>
+        <div class="risk-mit"><strong>Mitigasi:</strong> Tambahkan pre-processing audio (noise reduction via <code>noisereduce</code> library). Rekomendasikan USB mic dengan noise cancelling. Sediakan tombol koreksi manual di panel guru.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-level mid">SEDANG</span>
+      <div>
+        <div class="risk-title">Dual-screen via browser tab tidak stabil di beberapa konfigurasi monitor</div>
+        <div class="risk-mit"><strong>Mitigasi:</strong> Test di 3 skenario: extend display, mirror display, single monitor (layar dibagi manual). Sediakan instruksi troubleshooting one-pager untuk guru.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <span class="risk-level low">RENDAH</span>
+      <div>
+        <div class="risk-title">Validasi GERKATIN tidak bisa dilakukan sebelum demo</div>
+        <div class="risk-mit"><strong>Mitigasi:</strong> Untuk prototype, gunakan gambar ilustrasi isyarat referensi dari Kamus SIBI Kemendiknas sebagai placeholder. Cantumkan "Pending GERKATIN validation" di setiap kartu. Ini justru menunjukkan awareness terhadap etika AI kepada juri.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. TIMELINE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <span class="section-title">Development Timeline</span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot active"></div>
+      <div class="tl-phase">Sprint 1 — Minggu 1-2</div>
+      <div class="tl-title">Foundation & Audio Pipeline</div>
+      <div class="tl-items">
+        Setup repo (monorepo: /backend + /frontend)<br>
+        Integrasi Whisper + faster-whisper, test akurasi Bahasa Indonesia<br>
+        PyAudio capture pipeline: USB mic → chunked audio → Whisper<br>
+        FastAPI server + WebSocket endpoint dasar<br>
+        React app skeleton + routing (/, /teacher, /student)
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot active"></div>
+      <div class="tl-phase">Sprint 2 — Minggu 3-4</div>
+      <div class="tl-title">Keyword Extraction + BISINDO Database v0.1</div>
+      <div class="tl-items">
+        TF-IDF pipeline + Indonesian stopwords kustom<br>
+        Kumpulkan corpus buku pelajaran Kemendikbud (Biologi, IPAS, Matematika)<br>
+        Build BISINDO database 200 kata pertama (kosakata Biologi & IPAS)<br>
+        Fuzzy matching integration<br>
+        WebSocket end-to-end: audio in → keywords out
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Sprint 3 — Minggu 5-6</div>
+      <div class="tl-title">UI Build — Layar Guru & Layar Siswa</div>
+      <div class="tl-items">
+        Build Screen /teacher: preview transkripsi, stat cards, mic waveform<br>
+        Build Screen /student: subtitle besar, BISINDO grid, highlight aktif<br>
+        Build Screen /: onboarding + mic detection<br>
+        Dual-screen protocol (window.open + postMessage)<br>
+        Animasi fade-in kartu BISINDO, smooth scroll subtitle
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Sprint 4 — Minggu 7-8</div>
+      <div class="tl-title">Testing + Polish + Demo Preparation</div>
+      <div class="tl-items">
+        Uji coba latensi di berbagai spesifikasi laptop (target &lt;150ms)<br>
+        Expand BISINDO database ke 500 kata<br>
+        Implementasi riwayat sesi + export transkripsi<br>
+        User testing dengan 1-2 guru dan 1 siswa Tuli (jika memungkinkan)<br>
+        Bug fixes + performance optimization<br>
+        Persiapan demo: script presentasi, fallback scenario
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 12. SETUP DEV -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <span class="section-title">Dev Environment Setup</span>
+  </div>
+  <div class="code-block"><span class="c"># Clone & structure</span>
+git clone https://github.com/[team]/signe
+cd signe
+
+<span class="c"># Backend setup</span>
+cd backend
+python -m venv venv
+source venv/bin/activate  <span class="c"># Windows: venv\Scripts\activate</span>
+pip install faster-whisper fastapi uvicorn pyaudio \
+            scikit-learn nltk noisereduce rapidfuzz
+
+<span class="c"># Download Whisper model (auto-download on first run)</span>
+python -c <span class="s">"from faster_whisper import WhisperModel; WhisperModel('small')"</span>
+
+<span class="c"># Run backend</span>
+uvicorn main:app --reload --port 8000
+
+<span class="c"># Frontend setup (new terminal)</span>
+cd frontend
+npm install
+npm run dev  <span class="c"># → http://localhost:5173</span></div>
+
+  <div class="block">
+    <div class="block-title"><span class="dot dot-teal"></span>Struktur Repo</div>
+    <div class="code-block">signe/
+├── backend/
+│   ├── main.py              <span class="c"># FastAPI app + WebSocket</span>
+│   ├── audio_capture.py     <span class="c"># PyAudio MIC input</span>
+│   ├── stt_engine.py        <span class="c"># Whisper wrapper</span>
+│   ├── keyword_engine.py    <span class="c"># TF-IDF extractor</span>
+│   ├── bisindo_db.py        <span class="c"># BISINDO dictionary lookup</span>
+│   └── data/
+│       ├── bisindo_dict.json
+│       ├── bisindo_images/
+│       ├── stopwords_id.txt
+│       └── corpus/          <span class="c"># Buku pelajaran per mapel</span>
+│           ├── biologi.txt
+│           ├── matematika.txt
+│           └── ipas.txt
+└── frontend/
+    ├── src/
+    │   ├── pages/
+    │   │   ├── Onboarding.jsx
+    │   │   ├── Teacher.jsx
+    │   │   ├── Student.jsx
+    │   │   └── History.jsx
+    │   ├── components/
+    │   │   ├── SubtitleDisplay.jsx
+    │   │   ├── BISINDOGrid.jsx
+    │   │   ├── MicWaveform.jsx
+    │   │   └── StatCard.jsx
+    │   └── store/
+    │       └── sessionStore.js  <span class="c"># Zustand state</span>
+    └── public/</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<hr>
+<p style="text-align:center; font-family: var(--mono); font-size:11px; color:var(--text-muted)">
+  SIGNE PRD v1.0 · Tim Enjoy Tomorrow · Universitas Widyatama · Samsung Solve For Tomorrow 2026
+</p>
+
+</div>
+</body>
+</html>
